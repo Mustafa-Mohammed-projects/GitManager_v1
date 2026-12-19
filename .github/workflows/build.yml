@@ -23,8 +23,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      # Android SDK مثبّت مسبقاً على ubuntu-latest؛ نكتفي بقبول التراخيص
+      # (خطوة android-actions/setup-android تفشل حالياً بسبب الحزمة 'tools')
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       # يثبّت Gradle 8.7 ويضيفه إلى PATH (لا حاجة لـ gradlew) ويدير الكاش تلقائياً
       - name: Setup Gradle
