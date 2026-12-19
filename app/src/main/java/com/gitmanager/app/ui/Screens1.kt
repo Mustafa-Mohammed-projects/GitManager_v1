@@ -218,7 +218,7 @@ fun ReposScreen(nav: NavHostController, vm: ReposViewModel = hiltViewModel()) {
             )
             Row(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ReposViewModel.FILTERS.forEach { f ->
-                    FilterChip(selected = vm.filter == f, onClick = { vm.setFilter(f) }, label = { Text(f) })
+                    FilterChip(selected = vm.filter == f, onClick = { vm.changeFilter(f) }, label = { Text(f) })
                 }
             }
             when {

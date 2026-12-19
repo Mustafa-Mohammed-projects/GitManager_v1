@@ -106,7 +106,7 @@ class ReposViewModel @Inject constructor(
 
     fun load() = launch { repos = repo.repos() }
 
-    fun setFilter(v: String) {
+    fun changeFilter(v: String) {
         filter = v
         viewModelScope.launch { settings.setFilter(v) }
     }
